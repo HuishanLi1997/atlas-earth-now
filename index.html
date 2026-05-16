@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html class="atlas-theme" data-theme="dark" lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<link rel="stylesheet" href="/assets/atlas-theme.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>此刻地球 | Atlas-AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+(function(){
+  if(document.querySelector('.atlas-nav')) return;
+  var nav = document.createElement('nav');
+  nav.className = 'atlas-nav';
+  nav.innerHTML = '<div class="atlas-nav-inner"><a href="/" class="atlas-nav-logo">ATLAS</a><div class="atlas-nav-links"><a href="/">首页</a><a href="https://github.com/atlas" target="_blank">GitHub</a><button class="atlas-theme-toggle" onclick="AtlasTheme.toggle()" title="切换主题">🌙</button></div></div>';
+  document.body.insertBefore(nav, document.body.firstChild);
+  var spacer = document.createElement('div');
+  spacer.style.height = '60px';
+  document.body.insertBefore(spacer, nav.nextSibling);
+})();
+</script>
+  <div class="stars-bg" id="stars-bg"></div>
+
+  <header class="site-header">
+    <div class="header-left">
+      <h1>🌍 此刻地球</h1>
+      <span class="live-badge" id="live-badge">
+        <span class="pulse"></span>
+        实时影像
+      </span>
+    </div>
+    <div class="header-right">
+      <div class="meta-time">
+        <div class="time-row">🛰️ GOES-19 同步轨道</div>
+        <div class="time-row" id="capture-time">--</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 加载层 -->
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="loader">
+        <div class="earth-spinner"></div>
+        <p>正在连接 NOAA 卫星...</p>
+        <span class="loader-sub" id="loader-sub">获取 GOES-19 全圆盘影像</span>
+      </div>
+    </div>
+
+    <!-- 图像展示区 -->
+    <div class="viewer" id="viewer">
+      <canvas id="earth-canvas"></canvas>
+      <div class="viewer-hint" id="viewer-hint">拖动可移动 · 滚轮缩放</div>
+    </div>
+
+    <!-- 控制栏 -->
+    <div class="controls">
+      <div class="control-group">
+        <span class="group-label">波段</span>
+        <div class="btn-group" id="band-group">
+          <button class="ctrl-btn active" data-band="GEOCOLOR">真彩色</button>
+          <button class="ctrl-btn" data-band="13">红外夜视</button>
+          <button class="ctrl-btn" data-band="Sandwich">三明治融合</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="group-label">裁剪比例</span>
+        <div class="btn-group" id="crop-group">
+          <button class="ctrl-btn active" data-crop="original">原始</button>
+          <button class="ctrl-btn" data-crop="16:9">桌面 16:9</button>
+          <button class="ctrl-btn" data-crop="9:16">手机 9:16</button>
+          <button class="ctrl-btn" data-crop="1:1">方形 1:1</button>
+        </div>
+      </div>
+
+      <div class="control-group actions">
+        <button class="download-btn" id="download-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          下载壁纸
+        </button>
+        <button class="refresh-btn" id="refresh-btn" title="立即刷新">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 信息面板 -->
+    <div class="info-bar">
+      <div class="info-item">
+        <span class="info-label">分辨率</span>
+        <span class="info-value" id="info-resolution">1808 × 1808</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">下次更新</span>
+        <span class="info-value" id="info-next">约 10 分钟后</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">数据来源</span>
+        <span class="info-value"><a href="https://www.star.nesdis.noaa.gov/" target="_blank">NOAA STAR</a></span>
+      </div>
+      <div class="info-item wide">
+        <span class="info-label">说明</span>
+        <span class="info-value dim">图像来自 GOES-19 地球同步卫星，约每 10 分钟拍摄一张全圆盘影像。下载壁纸时将获取 5424×5424 超清原图。</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with 🌍 by Atlas-AI | 数据由 NOAA 免费提供</p>
+  </footer>
+
+  <script src="app.js"></script>
+<footer class="atlas-footer"><div class="atlas-footer-inner"><p style="margin-bottom:8px;"><a href="https://beian.miit.gov.cn/" target="_blank">陕ICP备2026008411号</a></p><p>Copyright &copy; 2016-2026 Atlas. All rights reserved.</p></div></footer><script src="/assets/atlas-theme.js"></script>
+</body>
+</html>
